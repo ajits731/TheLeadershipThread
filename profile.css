@@ -1,0 +1,317 @@
+/* --- General Setup & Variables --- */
+:root {
+    /* Colors from the Layout Brief */
+    --background-main: #0D1B2A; 
+    --background-form: #2B414F;
+    --text-primary: #FFFFFF;
+    --text-labels: #C6B98B;
+    --text-placeholder: #999999;
+    --button-primary: #295BFF;
+    /* Adjusted border color for a more subtle look, matching the form background */
+    --border-color: #415A77; 
+    --accent-color: #415A77; 
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    /* Overall page padding */
+    padding: 32px 40px;
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+.page-container {
+    margin: 0 auto;
+}
+
+/* --- Header Styling --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    margin-right: 1rem;
+    border-radius: 4px;
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+.user-menu {
+    position: relative; 
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    margin-right: 1rem;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 0.75rem;
+}
+
+.user-name {
+    font-weight: 500;
+    margin-right: 0.5rem;
+}
+
+.user-info i {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.user-menu:hover .user-info i {
+    transform: rotate(180deg);
+}
+
+.user-status {
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #34D399;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+}
+
+/* User Dropdown Menu */
+.user-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: var(--background-form);
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    list-style: none;
+    padding: 0.5rem 0;
+    margin: 0.5rem 0 0 0;
+    width: 160px;
+    z-index: 10;
+}
+
+.user-menu:hover .user-dropdown {
+    display: block;
+}
+
+.user-dropdown li a {
+    display: block;
+    padding: 0.75rem 1.5rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.user-dropdown li a:hover {
+    background-color: var(--accent-color);
+}
+
+
+.mobile-menu-button {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* --- Main Content & Form Styling --- */
+.page-title {
+    font-size: 24px;
+    font-weight: 400; 
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.profile-form {
+    background-color: var(--background-form);
+    padding: 2.5rem;
+    border-radius: 8px;
+}
+
+.form-section {
+    margin-bottom: 24px; 
+}
+
+.section-title {
+    font-size: 14px; 
+    font-weight: 500; 
+    color: var(--text-labels);
+    margin-bottom: 0.75rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; 
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select {
+    width: 100%;
+    background-color: var(--background-main);
+    border: 1px solid var(--border-color);
+    
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--text-primary); 
+    height: 40px; 
+    box-sizing: border-box;
+}
+
+input::placeholder,
+select {
+    color: var(--text-placeholder);
+}
+
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23999999' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+}
+
+optgroup {
+    font-weight: bold;
+    font-style: italic;
+    color: var(--text-labels);
+}
+
+.form-group-checkbox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 24px 0;
+}
+
+.form-group-checkbox input[type="checkbox"] {
+    width: 1.25em;
+    height: 1.25em;
+    margin-right: 0.75rem;
+}
+
+.form-group-checkbox label {
+    font-weight: 400; 
+    font-size: 14px;
+    color: var(--text-labels);
+}
+
+/* --- Action Buttons --- */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px; /* Button spacing */
+    margin-top: 2rem;
+}
+
+.btn {
+    /* Adjusted padding and removed fixed height for more accurate dimensions */
+    padding: 10px 32px;
+    border: none;
+    border-radius: 8px; 
+    font-size: 14px;
+    font-weight: 500; 
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    line-height: 1.5; 
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-cancel {
+    background-color: transparent;
+    border: 1px solid var(--text-primary);
+    color: var(--text-primary);
+}
+
+.btn-cancel:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-submit {
+    background-color: var(--button-primary);
+    color: var(--text-primary);
+}
+
+.btn-submit:hover {
+    background-color: #1a75ff;
+}
+
+/* --- Responsive Design for Mobile --- */
+@media (max-width: 768px) {
+    body {
+        padding: 24px;
+    }
+
+    .main-header {
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .user-menu {
+        display: none; 
+    }
+
+    .mobile-menu-button {
+        display: block;
+    }
+
+    .profile-form {
+        padding: 1.5rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}

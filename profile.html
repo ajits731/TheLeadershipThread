@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Profile</title>
+
+    <link rel="stylesheet" href="profile.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icon Library for hamburger menu and user icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="page-container">
+        <!-- Main Header -->
+        <header class="main-header">
+            <div class="logo-container">
+                <img src="topLogo.svg" alt="The Leadership Thread Logo" class="logo">
+            </div>
+            <div class="user-menu">
+                <div class="user-info">
+                    <img src="user.svg" alt="User Avatar" class="avatar">
+                    <span class="user-name">Dr. John Doe</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="user-status">
+                    <img src="dentistLogo.svg" alt="Top Right Dentist Logo" class="logo">
+                </div>
+                <!-- User Dropdown Menu -->
+                <ul class="user-dropdown">
+                    <li><a href="#">My Profile</a></li>
+                    <li><a href="#">Settings</a></li>
+                    <li><a href="#">Help</a></li>
+                    <li><a href="#">Logout</a></li>
+                </ul>
+            </div>
+            <button class="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            
+            <form class="profile-form">
+                <h1 class="page-title">Create Your Profile</h1>
+                <!-- Form Section: Your Name -->
+                <div class="form-section">
+                    <h2 class="section-title">Your Name</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="first-name" placeholder="First Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="last-name" placeholder="Last Name" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Section: Contact Details -->
+                <div class="form-section">
+                    <h2 class="section-title">Contact Details</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="mobile-no" placeholder="Mobile No" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Section: Primary Role -->
+                <div class="form-section">
+                    <h2 class="section-title">Select Primary Role:</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <select id="role" required>
+                                <optgroup label="Specialist">
+                                    <option value="owner">Owner</option>
+                                    <option value="partner">Partner</option>
+                                    <option value="associate">Associate</option>
+                                </optgroup>
+                                <optgroup label="Others">
+                                    <option value="hygienist">Hygienist</option>
+                                    <option value="psd">Practice Success Director</option>
+                                    <option value="sgp">Strategic Growth Partner</option>
+                                    <option value="tc">Treatment Consultant</option>
+                                    <option value="custom">Custom Role</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <select id="specialty-type" required>
+                                <option value="" disabled selected>Specialty Type</option>
+                                <option value="periodontist">Periodontist</option>
+                                <option value="endodontist">Endodontist</option>
+                                <option value="oral-surgeon">Oral Surgeon</option>
+                                <option value="prosthodontist">Prosthodontist</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkbox -->
+                <div class="form-group form-group-checkbox">
+                    <input type="checkbox" id="is-producer">
+                    <label for="is-producer">Is this user a producer?</label>
+                </div>
+
+                <!-- Form Section: Location -->
+                <div class="form-section">
+                    <h2 class="section-title">Select Location</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <select id="location1" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="loc1">Location 1</option>
+                                <option value="loc2">Location 2</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <select id="location2" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="loc3">Location 3</option>
+                                <option value="loc4">Location 4</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-submit">Submit</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+</body>
+</html>
